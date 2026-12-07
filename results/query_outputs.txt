@@ -1,0 +1,157 @@
+--------------
+-- Lost and Found DB: example queries 1-6
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+-- Query 1: Retrieve all Lost Items reported in November (Month 11)
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+SELECT Item_Name, Location_Lost, Date_Lost 
+FROM Lost_Item 
+WHERE MONTH(Date_Lost) = 11
+--------------
+
++----------------+----------------------+------------+
+| Item_Name      | Location_Lost        | Date_Lost  |
++----------------+----------------------+------------+
+| Blue Bag       | Library 1st floor    | 2025-11-01 |
+| ID Card        | Cafeteria            | 2025-11-05 |
+| Black Umbrella | Gate 1 main entrance | 2025-11-08 |
+| Flash Drive    | Computer Lab C       | 2025-11-10 |
++----------------+----------------------+------------+
+4 rows in set
+
+--------------
+-- Query 2: Retrieve the names and emails of Users who have the 'Reporter' role
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+SELECT Name, Email
+FROM User
+WHERE User_ID IN (SELECT User_ID FROM User_Role WHERE Role = 'Reporter')
+--------------
+
++---------------+-----------------------------------+
+| Name          | Email                             |
++---------------+-----------------------------------+
+| Taylor Brooks | taylor.brooks@student.example.edu |
+| Jordan Lee    | jordan.lee@student.example.edu    |
+| Riley Chen    | riley.chen@example.edu            |
++---------------+-----------------------------------+
+3 rows in set
+
+--------------
+-- Query 3: Count the number of Lost Items approved by each Staff member, showing only those with more than one approval
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+SELECT S.Staff_Name, COUNT(L.Item_ID) AS Approved_Reports_Count
+FROM Staff S
+JOIN Lost_Item L ON S.Staff_ID = L.Staff_ID
+WHERE L.Status = 'Approved'
+GROUP BY S.Staff_Name
+HAVING COUNT(L.Item_ID) > 1
+--------------
+
++-------------+------------------------+
+| Staff_Name  | Approved_Reports_Count |
++-------------+------------------------+
+| Alex Morgan |                      2 |
++-------------+------------------------+
+1 row in set
+
+--------------
+-- Query 4: Calculate the average number of days it took for a confirmed match after the item was found
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+SELECT AVG(DATEDIFF(M.Match_Date, F.Date_Found)) AS Average_Days_To_Match
+FROM Match_Record M
+JOIN Found_Item F ON M.Found_ID = F.Found_ID
+WHERE M.Match_Status = 'Confirmed'
+--------------
+
++-----------------------+
+| Average_Days_To_Match |
++-----------------------+
+|                1.0000 |
++-----------------------+
+1 row in set
+
+--------------
+-- Query 5: Show confirmed matches, including the name of the lost item, the name of the user who reported it, and the staff member who confirmed the match.
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+SELECT 
+    M.Match_ID,
+    LI.Item_Name AS Lost_Item_Name,
+    U.Name AS Reported_By_User,
+    S.Staff_Name AS Match_Confirmed_By_Staff,
+    M.Match_Date
+FROM Match_Record M
+JOIN Lost_Item LI ON M.Item_ID = LI.Item_ID  -- Join with Lost Item
+JOIN User U ON LI.User_ID = U.User_ID        -- Join with User who reported it
+JOIN Staff S ON M.Staff_ID = S.Staff_ID      -- Join with Staff who confirmed it
+WHERE M.Match_Status = 'Confirmed'
+--------------
+
++----------+----------------+------------------+--------------------------+------------+
+| Match_ID | Lost_Item_Name | Reported_By_User | Match_Confirmed_By_Staff | Match_Date |
++----------+----------------+------------------+--------------------------+------------+
+|      501 | Blue Bag       | Taylor Brooks    | Alex Morgan              | 2025-11-03 |
+|      502 | ID Card        | Jordan Lee       | Sam Carter               | 2025-11-06 |
+|      503 | Glasses        | Riley Chen       | Drew Hayes               | 2025-10-28 |
++----------+----------------+------------------+--------------------------+------------+
+3 rows in set
+
+--------------
+-- Query 6: Find the names of Staff members who have verified a Found Item that is NOT part of a Confirmed Match Record.
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+SELECT Staff_Name
+FROM Staff
+WHERE Staff_ID IN (
+    SELECT Staff_ID
+    FROM Found_Item
+    WHERE Status = 'Verified' 
+      AND Found_ID NOT IN (SELECT Found_ID FROM Match_Record WHERE Match_Status = 'Confirmed')
+)
+--------------
+
++------------+
+| Staff_Name |
++------------+
+| Drew Hayes |
++------------+
+1 row in set
+
+Bye
+--------------
+SELECT * FROM Unmatched_Approved_Lost_Items
+--------------
+
++---------+-------------+---------------------+----------------+------------+
+| Item_ID | Item_Name   | Description         | Location_Lost  | Date_Lost  |
++---------+-------------+---------------------+----------------+------------+
+|     305 | Flash Drive | 8GB USB drive, blue | Computer Lab C | 2025-11-10 |
++---------+-------------+---------------------+----------------+------------+
+1 row in set
+
+Bye
