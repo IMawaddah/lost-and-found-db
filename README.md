@@ -4,6 +4,22 @@ A relational database design for a university **Lost and Found** system (`UQU_Lo
 
 The whole database lives in one MySQL script: [`DB_Lost_Found_Project.sql`](DB_Lost_Found_Project.sql).
 
+## Design
+
+| File | Content |
+|---|---|
+| [`docs/Requirements_and_Schema.pdf`](docs/Requirements_and_Schema.pdf) | Project scenario (requirements), ER diagram and relational schema |
+| [`docs/diagrams/ERD.drawio`](docs/diagrams/ERD.drawio) | ER diagram source (draw.io) |
+| [`docs/diagrams/Relational_Schema.drawio`](docs/diagrams/Relational_Schema.drawio) | Relational schema source (draw.io) |
+
+### ER diagram
+
+![ER diagram](docs/diagrams/ERD.png)
+
+### Relational schema
+
+![Relational schema](docs/diagrams/Relational_Schema.png)
+
 ## Entities
 
 | Table | Purpose |
