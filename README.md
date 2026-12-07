@@ -2,7 +2,20 @@
 
 A relational database design for a university **Lost and Found** system (`UQU_LostAndFound_DB`). Users report lost items and register found items, staff members approve and verify the reports, and confirmed matches are recorded so items can be returned to their owners.
 
-The whole database lives in one MySQL script: [`DB_Lost_Found_Project.sql`](DB_Lost_Found_Project.sql).
+## Project structure
+
+```
+lost-and-found-db/
+├── sql/
+│   ├── 01_schema.sql        # database and tables (PK, FK, UNIQUE, NOT NULL, CHECK)
+│   ├── 02_seed_data.sql     # sample data, 5 rows per table
+│   ├── 03_queries.sql       # example queries 1-6
+│   └── 04_view.sql          # query 7: the Unmatched_Approved_Lost_Items view
+├── docs/
+│   ├── Requirements_and_Schema.pdf
+│   └── diagrams/            # ER diagram and relational schema (.drawio + .png)
+└── README.md
+```
 
 ## Design
 
@@ -46,7 +59,7 @@ The whole database lives in one MySQL script: [`DB_Lost_Found_Project.sql`](DB_L
 
 ## Included queries
 
-The script also contains sample data (5 rows per table) and seven example queries:
+[`sql/02_seed_data.sql`](sql/02_seed_data.sql) adds sample data (5 rows per table). [`sql/03_queries.sql`](sql/03_queries.sql) and [`sql/04_view.sql`](sql/04_view.sql) hold seven example queries:
 
 1. Lost items reported in November
 2. Names and emails of users with the `Reporter` role
@@ -60,11 +73,14 @@ The script also contains sample data (5 rows per table) and seven example querie
 
 Requires MySQL 8 or MariaDB.
 
+Run the files in order (`01_schema.sql` creates the `UQU_LostAndFound_DB` database, so run it once on a server that does not have it yet):
+
 ```bash
-mysql -u <your_user> -p < DB_Lost_Found_Project.sql
+cd sql
+cat 01_schema.sql 02_seed_data.sql 03_queries.sql 04_view.sql | mysql -u <your_user> -p
 ```
 
-Or open the file in MySQL Workbench and run it. The script creates the database, the tables, the sample data, the queries and the view.
+Or open the four files in MySQL Workbench and run them one after another.
 
 ## Tech
 
