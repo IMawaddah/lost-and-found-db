@@ -137,6 +137,8 @@ cat 01_schema.sql 02_seed_data.sql 03_queries.sql 04_view.sql | mysql -u <your_u
 
 Or open the four files in MySQL Workbench and run them one after another.
 
+A GitHub Actions workflow (`.github/workflows/sql.yml`) runs all four files on a fresh MySQL 8.4 server on every push, so a broken script is caught straight away.
+
 ## Tech
 
 MySQL, SQL (DDL, DML, joins, subqueries, aggregation, views).

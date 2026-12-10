@@ -1,0 +1,9 @@
+# local MySQL output and editor files
+ci_output.txt
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.bkp
+*.drawio.bkp
